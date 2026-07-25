@@ -31,13 +31,6 @@ export default function AnalyticsPage() {
     );
   }
 
-  const analytics = data || {
-    members: { total: 0, active: 0, inactive: 0 },
-    donations: { total: 0, count: 0, average: 0, monthly: [] },
-    events: { monthly: [] },
-    membersGrowth: []
-  };
-
   const pieData = [
     { name: 'Active', value: analytics.members.active },
     { name: 'Inactive', value: analytics.members.inactive },
