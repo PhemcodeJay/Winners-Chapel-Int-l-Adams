@@ -16,6 +16,7 @@ import { insertEventSchema } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { exportEventsToPDF } from "@/lib/pdfExport";
+import { AttendanceForm } from "@/components/AttendanceForm";
 
 export default function EventsPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
@@ -56,23 +57,7 @@ export default function EventsPage() {
             <h3 className="text-lg font-semibold">Attendance for {selectedEvent.title}</h3>
             <Button variant="outline" size="sm" onClick={() => setShowAttendance(false)}>Close</Button>
           </div>
-          <div className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-2">
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-2xl font-bold text-green-600">0</div>
-                  <p className="text-sm text-muted-foreground">Present</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="p-4">
-                  <div className="text-2xl font-bold">0</div>
-                  <p className="text-sm text-muted-foreground">Total Invited</p>
-                </CardContent>
-              </Card>
-            </div>
-            <p className="text-sm text-muted-foreground">Attendance tracking for general events coming soon. Use ministry meetings for detailed attendance.</p>
-          </div>
+          <AttendanceForm event={selectedEvent} onClose={() => setShowAttendance(false)} />
         </Card>
       )}
 

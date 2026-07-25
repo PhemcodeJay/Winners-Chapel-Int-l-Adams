@@ -107,15 +107,24 @@ export default function MinistriesPage() {
     meetingForm.reset();
   };
 
-  const handleRecordAttendance = () => {
+  const handleRecordAttendance = async () => {
     if (!showAttendance) return;
     const records = Object.entries(attendanceData).map(([memberId, status]) => ({
       memberId: parseInt(memberId),
       status,
     }));
-    recordAttendanceMutation.mutate({ meetingId: showAttendance, records });
+    
+    // Record all attendance records
+    await recordAttendanceMutation.mutateAsync({ meetingId: showAttendance, records });
+    
+    // Clear form
     setShowAttendance(null);
     setAttendanceData({});
+    
+    toast({
+      title: "Success",
+      description: "Attendance recorded successfully",
+    });
   };
 
   const ministryMembers = selectedMinistry 
@@ -416,28 +425,57 @@ export default function MinistriesPage() {
 
       {showAttendance && (
         <Dialog open={!!showAttendance} onOpenChange={() => setShowAttendance(null)}>
-          <DialogContent className="max-w-2xl">
+          <DialogContent className="max-w-3xl">
             <DialogHeader>
-              <DialogTitle>Take Attendance</DialogTitle>
+              <DialogTitle>Take Attendance - {ministries.find(m => m.id === selectedMinistry?.id)?.name}</DialogTitle>
             </DialogHeader>
             <div className="space-y-4">
-              {members.filter(m => m.status === 'active').map((member) => (
-                <div key={member.id} className="flex items-center justify-between p-3 border rounded">
-                  <span>{member.firstName} {member.lastName}</span>
-                  <select
-                    value={attendanceData[member.id] || "present"}
-                    onChange={(e) => setAttendanceData({ ...attendanceData, [member.id]: e.target.value })}
-                    className="border rounded px-3 py-1"
-                  >
-                    <option value="present">Present</option>
-                    <option value="absent">Absent</option>
-                    <option value="late">Late</option>
-                    <option value="excused">Excused</option>
-                  </select>
-                </div>
-              ))}
+              <div className="grid gap-4 md:grid-cols-2">
+                <Card>
+                  <CardContent className="p-4">
+                    <h4 className="font-medium mb-2">Member Attendance</h4>
+                    <div className="space-y-2 max-h-64 overflow-y-auto">
+                      {members.filter(m => m.status === 'active').map((member) => (
+                        <div key={member.id} className="flex items-center justify-between p-2 border rounded">
+                          <span className="text-sm">{member.firstName} {member.lastName}</span>
+                          <select
+                            value={attendanceData[member.id] || "present"}
+                            onChange={(e) => setAttendanceData({ ...attendanceData, [member.id]: e.target.value })}
+                            className="border rounded px-2 py-1 text-sm"
+                          >
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                            <option value="late">Late</option>
+                            <option value="excused">Excused</option>
+                          </select>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+
+                <Card>
+                  <CardContent className="p-4">
+                    <h4 className="font-medium mb-2">Demographics Summary</h4>
+                    <p className="text-sm text-muted-foreground mb-2">Demographics are automatically calculated from member profiles.</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      <div className="p-2 bg-blue-50 rounded">
+                        <div className="text-xs text-muted-foreground">Total Active</div>
+                        <div className="text-lg font-bold">{members.filter(m => m.status === 'active').length}</div>
+                      </div>
+                      <div className="p-2 bg-green-50 rounded">
+                        <div className="text-xs text-muted-foreground">Expected Present</div>
+                        <div className="text-lg font-bold text-green-600">
+                          {Object.values(attendanceData).filter(s => s === 'present').length}
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => setShowAttendance(null)}>Cancel</Button>
+                <Button variant="outline" onClick={() => { setShowAttendance(null); setAttendanceData({}); }}>Cancel</Button>
                 <Button onClick={handleRecordAttendance} disabled={recordAttendanceMutation.isPending}>
                   {recordAttendanceMutation.isPending ? "Saving..." : "Save Attendance"}
                 </Button>

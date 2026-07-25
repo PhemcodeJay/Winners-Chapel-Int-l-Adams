@@ -177,6 +177,50 @@ export const api = {
     },
   },
 
+  // Event Attendance (for general events)
+  eventAttendance: {
+    record: {
+      method: 'POST' as const,
+      path: '/api/events/:id/attendance',
+      input: z.object({
+        eventId: z.number(),
+        presentCount: z.number().min(0),
+        maleCount: z.number().min(0),
+        femaleCount: z.number().min(0),
+        adultCount: z.number().min(0),
+        youthCount: z.number().min(0),
+        notes: z.string().optional(),
+      }),
+      responses: {
+        201: z.object({
+          id: z.number(),
+          eventId: z.number(),
+          presentCount: z.number(),
+          maleCount: z.number(),
+          femaleCount: z.number(),
+          adultCount: z.number(),
+          youthCount: z.number(),
+          notes: z.string().optional(),
+          recordedAt: z.date(),
+        }),
+      },
+    },
+    stats: {
+      method: 'GET' as const,
+      path: '/api/events/:id/attendance',
+      responses: {
+        200: z.object({
+          eventId: z.number(),
+          totalPresent: z.number(),
+          maleCount: z.number(),
+          femaleCount: z.number(),
+          adultCount: z.number(),
+          youthCount: z.number(),
+        }),
+      },
+    },
+  },
+
   // Donations
   donations: {
     list: {
@@ -423,6 +467,8 @@ export const api = {
       input: insertAttendanceSchema.omit({ meetingId: true, eventId: true }).extend({
         memberId: z.number(),
         status: z.enum(["present", "absent", "late", "excused"]),
+        gender: z.enum(["male", "female"]).optional(),
+        ageGroup: z.enum(["adult", "youth"]).optional(),
       }),
       responses: {
         201: z.custom<typeof attendance.$inferSelect>(),
@@ -438,6 +484,10 @@ export const api = {
           late: z.number(),
           excused: z.number(),
           total: z.number(),
+          maleCount: z.number(),
+          femaleCount: z.number(),
+          adultCount: z.number(),
+          youthCount: z.number(),
         }),
       },
     },
@@ -533,6 +583,21 @@ export const api = {
             })),
             byMinistry: z.array(z.object({
               ministryId: z.number(),
+              count: z.number(),
+            })),
+          }),
+          demographics: z.object({
+            gender: z.array(z.object({
+              gender: z.string(),
+              count: z.number(),
+            })),
+            ageGroup: z.array(z.object({
+              ageGroup: z.string(),
+              count: z.number(),
+            })),
+            monthlyGender: z.array(z.object({
+              month: z.string(),
+              gender: z.string(),
               count: z.number(),
             })),
           }),

@@ -1,69 +1,62 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { api, buildUrl } from "@shared/routes";
-import { Meeting, Attendance, InsertAttendance } from "@shared/schema";
-import { useToast } from "@/hooks/use-toast";
 
+// Meeting hooks (new)
 export function useMeetings(ministryId: number) {
-  return useQuery<Meeting[]>({
+  return useQuery({
     queryKey: [api.meetings.list.path, ministryId],
-  });
-}
-
-export function useMeeting(id: number) {
-  return useQuery<Meeting>({
-    queryKey: [api.meetings.get.path, id],
-    enabled: !!id,
+    queryFn: async () => {
+      const res = await fetch(buildUrl(api.meetings.list.path, { id: ministryId }));
+      if (!res.ok) throw new Error("Failed to fetch meetings");
+      return api.meetings.list.responses[200].parse(await res.json());
+    },
+    enabled: !!ministryId,
   });
 }
 
 export function useCreateMeeting() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
-
   return useMutation({
-    mutationFn: async (data: { ministryId: number; data: any }) => {
-      const res = await fetch(buildUrl(api.meetings.create.path, { id: data.ministryId }), {
-        method: "POST",
+    mutationFn: async ({ ministryId, data }: { ministryId: number; data: any }) => {
+      const res = await fetch(buildUrl(api.meetings.create.path, { id: ministryId }), {
+        method: api.meetings.create.method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data.data),
+        body: JSON.stringify(data),
       });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.message || "Failed to create meeting");
-      }
-      return res.json();
+      if (!res.ok) throw new Error("Failed to create meeting");
+      return api.meetings.create.responses[201].parse(await res.json());
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.meetings.list.path] });
-      toast({ title: "Success", description: "Meeting created successfully" });
-    },
-    onError: (error: any) => {
-      toast({ variant: "destructive", title: "Error", description: error.message });
     },
   });
 }
 
 export function useDeleteMeeting() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
-
   return useMutation({
     mutationFn: async (id: number) => {
       const res = await fetch(buildUrl(api.meetings.delete.path, { id }), {
-        method: "DELETE",
+        method: api.meetings.delete.method,
       });
       if (!res.ok) throw new Error("Failed to delete meeting");
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.meetings.list.path] });
-      toast({ title: "Success", description: "Meeting deleted" });
     },
   });
 }
 
+// Meeting attendance hooks (existing)
 export function useAttendance(meetingId: number) {
-  return useQuery<(Attendance & { member: any })[]>({
+  return useQuery({
     queryKey: [api.attendance.list.path, meetingId],
+    queryFn: async () => {
+      const res = await fetch(buildUrl(api.attendance.list.path, { id: meetingId }));
+      if (!res.ok) throw new Error("Failed to fetch attendance");
+      return api.attendance.list.responses[200].parse(await res.json());
+    },
+    enabled: !!meetingId,
   });
 }
 
@@ -73,39 +66,65 @@ export function useAttendanceStats(meetingId: number) {
     queryFn: async () => {
       const res = await fetch(buildUrl(api.attendance.stats.path, { id: meetingId }));
       if (!res.ok) throw new Error("Failed to fetch attendance stats");
-      return res.json();
+      return api.attendance.stats.responses[200].parse(await res.json());
     },
+    enabled: !!meetingId,
   });
 }
 
 export function useRecordAttendance() {
   const queryClient = useQueryClient();
-  const { toast } = useToast();
-
   return useMutation({
     mutationFn: async ({ meetingId, records }: { meetingId: number; records: any[] }) => {
-      const results = [];
-      for (const record of records) {
-        const res = await fetch(buildUrl(api.attendance.record.path, { id: meetingId }), {
-          method: "POST",
+      // Record attendance for each member
+      const promises = records.map((record) =>
+        fetch(buildUrl(api.attendance.record.path, { id: meetingId }), {
+          method: api.attendance.record.method,
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(record),
-        });
-        if (!res.ok) {
-          const err = await res.json();
-          throw new Error(err.message || "Failed to record attendance");
-        }
-        results.push(await res.json());
+        })
+      );
+      const responses = await Promise.all(promises);
+      if (!responses.every((r) => r.ok)) {
+        throw new Error("Failed to record attendance");
       }
-      return results;
+      return Promise.all(responses.map((r) => r.json()));
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [api.attendance.list.path] });
       queryClient.invalidateQueries({ queryKey: [api.attendance.stats.path] });
-      toast({ title: "Success", description: "Attendance recorded" });
     },
-    onError: (error: any) => {
-      toast({ variant: "destructive", title: "Error", description: error.message });
+  });
+}
+
+// Event attendance hooks (new)
+export function useEventAttendance(eventId: number) {
+  return useQuery({
+    queryKey: [api.eventAttendance.stats.path, eventId],
+    queryFn: async () => {
+      const res = await fetch(buildUrl(api.eventAttendance.stats.path, { id: eventId }));
+      if (!res.ok) throw new Error("Failed to fetch event attendance");
+      return api.eventAttendance.stats.responses[200].parse(await res.json());
+    },
+    enabled: !!eventId,
+  });
+}
+
+export function useRecordEventAttendance() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (data: { eventId: number; presentCount: number; maleCount: number; femaleCount: number; adultCount: number; youthCount: number; notes?: string }) => {
+      const res = await fetch(buildUrl(api.eventAttendance.record.path, { id: data.eventId }), {
+        method: api.eventAttendance.record.method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) throw new Error("Failed to record event attendance");
+      return api.eventAttendance.record.responses[201].parse(await res.json());
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [api.eventAttendance.stats.path] });
+      queryClient.invalidateQueries({ queryKey: [api.events.list.path] });
     },
   });
 }

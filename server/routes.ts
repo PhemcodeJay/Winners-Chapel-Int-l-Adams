@@ -303,6 +303,28 @@ export async function registerRoutes(
     res.json(stats);
   });
 
+  // Event Attendance
+  app.post(api.eventAttendance.record.path, requireAuth, async (req, res) => {
+    try {
+      const input = api.eventAttendance.record.input.parse(req.body);
+      const record = await storage.recordEventAttendance({
+        ...input,
+        eventId: Number(req.params.id),
+      });
+      res.status(201).json(record);
+    } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({ message: err.errors[0].message });
+      }
+      res.status(500).json({ message: "Internal server error" });
+    }
+  });
+
+  app.get(api.eventAttendance.stats.path, requireAuth, async (req, res) => {
+    const stats = await storage.getEventAttendanceStats(Number(req.params.id));
+    res.json(stats);
+  });
+
   // Welfare
   app.get(api.welfare.list.path, requireAuth, async (req, res) => {
     const cases = await storage.getWelfareCases();

@@ -57,6 +57,10 @@ export const services = pgTable("services", {
   date: date("date").notNull(),
   title: text("title").notNull(), // e.g., "Sunday Service", "Midweek Service"
   attendanceCount: integer("attendance_count").default(0),
+  maleCount: integer("male_count").default(0),
+  femaleCount: integer("female_count").default(0),
+  adultCount: integer("adult_count").default(0),
+  youthCount: integer("youth_count").default(0),
   offeringAmount: integer("offering_amount").default(0), // In cents
   notes: text("notes"),
 });
@@ -109,6 +113,8 @@ export const attendance = pgTable("attendance", {
   meetingId: integer("meeting_id").references(() => meetings.id),
   memberId: integer("member_id").references(() => members.id).notNull(),
   status: text("status", { enum: attendanceStatus }).notNull().default("present"),
+  gender: text("gender"), // 'male', 'female' - for demographic tracking
+  ageGroup: text("age_group"), // 'adult', 'youth' - for demographic tracking
   notes: text("notes"),
   recordedAt: timestamp("recorded_at").defaultNow(),
 });
@@ -231,6 +237,10 @@ export const attendanceRelations = relations(attendance, ({ one }) => ({
   }),
 }));
 
+export const servicesRelations = relations(services, ({ one }) => ({
+  // Services can have related attendance records if needed
+}));
+
 export const donationsRelations = relations(donations, ({ one }) => ({
   member: one(members, {
     fields: [donations.memberId],
@@ -247,7 +257,10 @@ export const insertDonationSchema = createInsertSchema(donations).omit({ id: tru
 export const insertMinistrySchema = createInsertSchema(ministries).omit({ id: true });
 export const insertMinistryMemberSchema = createInsertSchema(ministryMembers).omit({ id: true });
 export const insertMeetingSchema = createInsertSchema(meetings).omit({ id: true, createdAt: true });
-export const insertAttendanceSchema = createInsertSchema(attendance).omit({ id: true, recordedAt: true });
+export const insertAttendanceSchema = createInsertSchema(attendance).omit({ id: true, recordedAt: true }).extend({
+  gender: z.enum(["male", "female"]).optional(),
+  ageGroup: z.enum(["adult", "youth"]).optional(),
+});
 export const insertWelfareCaseSchema = createInsertSchema(welfareCases).omit({ id: true });
 export const insertEvangelismRecordSchema = createInsertSchema(evangelismRecords).omit({ id: true });
 export const insertNotificationTemplateSchema = createInsertSchema(notificationTemplates).omit({ id: true, createdAt: true });

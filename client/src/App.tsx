@@ -13,6 +13,7 @@ import AuthPage from "@/pages/AuthPage";
 import Dashboard from "@/pages/Dashboard";
 import MembersPage from "@/pages/MembersPage";
 import EventsPage from "@/pages/EventsPage";
+import ServicesPage from "@/pages/ServicesPage";
 import MinistriesPage from "@/pages/MinistriesPage";
 import DonationsPage from "@/pages/DonationsPage";
 import WelfarePage from "@/pages/WelfarePage";
@@ -74,6 +75,9 @@ function Router() {
       </Route>
       <Route path="/admin/events">
         <ProtectedRoute component={EventsPage} />
+      </Route>
+      <Route path="/admin/services">
+        <ProtectedRoute component={ServicesPage} />
       </Route>
       <Route path="/admin/ministries">
         <ProtectedRoute component={MinistriesPage} />
