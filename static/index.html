@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winners Chapel International Adams - Worship • Word • Witness</title>
+  <meta name="description" content="Winners Chapel International Adams is a vibrant community of believers dedicated to worship, teaching the Word, and reaching our world with the gospel of Jesus Christ.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f5e3c;
+      --primary-light: #0f5e3c20;
+      --primary-lighter: #0f5e3c10;
+      --text: #1a1a1a;
+      --text-muted: #666666;
+      --bg: #ffffff;
+      --bg-muted: #f5f5f5;
+      --border: #e5e5e5;
+      --accent: #d4a017;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* Header / Nav */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+    }
+    
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    
+    .logo-tagline {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    
+    /* Hero */
+    .hero {
+      padding: 5rem 0 4rem;
+      background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--bg) 100%);
+    }
+    
+    .hero-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      line-height: 1.2;
+    }
+    
+    .hero-tagline {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    
+    .hero-description {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 0.875rem 2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #0d4a2f;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: white;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+    
+    section.bg-muted {
+      background: var(--bg-muted);
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Service Times */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+    
+    .service-card:hover {
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transform: translateY(-4px);
+    }
+    
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+    
+    .service-card .service-type {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .service-time {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .service-location {
+      color: var(--text-muted);
+    }
+    
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .about-card {
+      text-align: center;
+      padding: 2rem;
+    }
+    
+    .about-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 1.5rem;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .about-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .about-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    
+    /* Events */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .event-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    
+    .event-card h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .event-card .event-date {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    
+    .event-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    
+    /* Social / Connect */
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .social-card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    
+    .social-card h3 {
+      margin-bottom: 1rem;
+    }
+    
+    .social-icon-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      background: var(--bg-muted);
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.2s;
+    }
+    
+    .social-icon-link:hover {
+      background: var(--primary-lighter);
+    }
+    
+    .social-icon-link svg {
+      width: 32px;
+      height: 32px;
+    }
+    
+    .social-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    /* Media Gallery */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .media-item {
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--primary) 0%, #1a7a4a 100%);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      gap: 0.5rem;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    
+    .media-item:hover {
+      transform: scale(1.03);
+    }
+    
+    .media-item .play-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    /* Photo Gallery */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .photo-item {
+      aspect-ratio: 1;
+      background: var(--bg-muted);
+      border-radius: 8px;
+      overflow: hidden;
+      display: block;
+    }
+    
+    .photo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    
+    .photo-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    /* Giving Section */
+    .giving-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+    }
+    
+    .giving-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .giving-option h4 {
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    
+    .giving-option ul {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    .giving-option li {
+      margin-bottom: 0.5rem;
+    }
+    
+    .giving-option strong {
+      color: var(--text);
+    }
+    
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .contact-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    
+    .contact-card h3 {
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .contact-icon {
+      width: 24px;
+      height: 24px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    
+    .contact-item h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    
+    .contact-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a7a4a 100%);
+      color: white;
+      padding: 3rem 0;
+    }
+    
+    .newsletter-content {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+    }
+    
+    .newsletter p {
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    
+    .newsletter-input {
+      flex: 1;
+      padding: 0.875rem 1rem;
+      border-radius: 6px;
+      border: none;
+      font-size: 1rem;
+    }
+    
+    .newsletter-btn {
+      padding: 0.875rem 1.5rem;
+      background: var(--accent);
+      color: var(--text);
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+    }
+    
+    .newsletter-btn:hover {
+      opacity: 0.9;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--text);
+      color: white;
+      padding: 3rem 0 2rem;
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    .footer-col h4 {
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    
+    .footer-col p, .footer-col li {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .footer-col a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    
+    .footer-col a:hover {
+      color: white;
+    }
+    
+    .footer-col ul {
+      list-style: none;
+    }
+    
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 0;
+      margin-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        padding: 3rem 0 2rem;
+      }
+      
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      section {
+        padding: 3rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="#" class="logo">
+        <img src="assets/wcia-logo.svg" alt="WCIA Logo" class="logo-icon">
+        <div class="logo-text">
+          <span class="logo-name">WCIA Adams</span>
+          <span class="logo-tagline">Winners Chapel</span>
+        </div>
+      </a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <img src="assets/wcia-logo.svg" alt="Winners Chapel International Adams" class="hero-logo">
+        <h1>Winners Chapel International Adams</h1>
+        <p class="hero-tagline">Worship • Word • Witness</p>
+        <p class="hero-description">
+          Welcome to a place where faith comes alive. Join us as we worship, grow, and impact our community together.
+        </p>
+        <div class="hero-buttons">
+          <a href="#service-times" class="btn btn-secondary">Service Times</a>
+          <a href="/admin/auth" class="btn btn-primary">Admin Login</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service Times -->
+  <section id="service-times">
+    <div class="container">
+      <div class="section-title">
+        <h2>Service Times</h2>
+        <p>Join us for powerful services every week</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>First Service</h3>
+          <p class="service-type">Morning Glory</p>
+          <p class="service-time">8:00 AM - 10:00 AM</p>
+          <p class="service-location">Adams, Nairobi</p>
+        </div>
+        <div class="service-card">
+          <h3>Second Service</h3>
+          <p class="service-type">Faith Clinic</p>
+          <p class="service-time">10:00 AM - 12:00 PM</p>
+          <p class="service-location">Adams, Nairobi</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Us</h2>
+        <p>Winners Chapel International Adams is a vibrant community of believers dedicated to worship, teaching the Word, and reaching our world with the gospel of Jesus Christ.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>
+          </div>
+          <h3>Word</h3>
+          <p>Teaching the uncompromised Word of God for transformation and empowerment.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+            </svg>
+          </div>
+          <h3>Worship</h3>
+          <p>Creating an atmosphere for meaningful encounters with God through worship.</p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3>Witness</h3>
+          <p>Impacting our world through outreach, evangelism, and community service.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events & Announcements -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Events & Announcements</h2>
+        <p>Stay updated with what's happening in our church</p>
+      </div>
+      <div class="events-grid">
+        <div class="event-card">
+          <div class="event-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline; vertical-align: text-bottom; margin-right: 0.25rem; color: var(--primary);">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            Every Sunday
+          </div>
+          <h3>Sunday Service</h3>
+          <p>Join us for powerful worship and the undiluted Word of God.</p>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline; vertical-align: text-bottom; margin-right: 0.25rem; color: var(--primary);">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            Wednesdays
+          </div>
+          <h3>Midweek Service</h3>
+          <p>Midweek prayer and Bible study for spiritual growth.</p>
+        </div>
+        <div class="event-card">
+          <div class="event-date">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline; vertical-align: text-bottom; margin-right: 0.25rem; color: var(--primary);">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            Saturdays
+          </div>
+          <h3>Youth Fellowship</h3>
+          <p>A vibrant community for young people to grow in faith.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social Media / Connect-->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="section-title">
+        <h2>Connect With Us</h2>
+        <p>Follow us on social media for updates and inspiration</p>
+      </div>
+      <div class="social-grid">
+        <div class="social-card">
+          <h3>Facebook</h3>
+          <a href="https://www.facebook.com/p/Wci-Adams-Winners-Chapel-International-Adams-100080393651416/" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color: #1877F2;">
+              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+            <span class="social-label">Visit Facebook Page</span>
+          </a>
+        </div>
+        <div class="social-card">
+          <h3>Instagram</h3>
+          <a href="https://www.instagram.com/winnersadams/" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color: #E4405F;">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 3.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            <span class="social-label">Visit Instagram</span>
+          </a>
+        </div>
+        <div class="social-card">
+          <h3>YouTube</h3>
+          <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="social-icon-link">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="color: #FF0000;">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span class="social-label">Visit YouTube</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sermon Gallery -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Sermon Gallery</h2>
+        <p>Watch and listen to recent messages</p>
+      </div>
+      <div class="media-grid">
+        <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="media-item">
+          <div class="play-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <span>Sunday Service</span>
+        </a>
+        <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="media-item">
+          <div class="play-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <span>Midweek Service</span>
+        </a>
+        <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="media-item">
+          <div class="play-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <span>Youth Fellowship</span>
+        </a>
+        <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="media-item">
+          <div class="play-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+          </div>
+          <span>Faith Clinic</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery -->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="section-title">
+        <h2>Photo Gallery</h2>
+        <p>Moments from our church community</p>
+      </div>
+      <div class="photo-grid">
+        <a href="https://www.facebook.com/p/Wci-Adams-Winners-Chapel-International-Adams-100080393651416/" target="_blank" rel="noopener noreferrer" class="photo-item">
+          <img src="https://images.unsplash.com/photo-1438032005730-c779502df39b?w=400&h=400&fit=crop" alt="Church event">
+        </a>
+        <a href="https://www.instagram.com/winnersadams/" target="_blank" rel="noopener noreferrer" class="photo-item">
+          <img src="https://images.unsplash.com/photo-1507692049790-de58290a4334?w=400&h=400&fit=crop" alt="Worship">
+        </a>
+        <a href="https://www.facebook.com/p/Wci-Adams-Winners-Chapel-International-Adams-100080393651416/" target="_blank" rel="noopener noreferrer" class="photo-item">
+          <img src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=400&h=400&fit=crop" alt="Community service">
+        </a>
+        <a href="https://www.instagram.com/winnersadams/" target="_blank" rel="noopener noreferrer" class="photo-item">
+          <img src="https://images.unsplash.com/photo-1511357847027-54db4e9a67e4?w=400&h=400&fit=crop" alt="Church gathering">
+        </a>
+      </div>
+      <p class="text-center" style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+        View our full gallery on <a href="https://www.facebook.com/p/Wci-Adams-Winners-Chapel-International-Adams-100080393651416/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Facebook</a> and <a href="https://www.instagram.com/winnersadams/" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">Instagram</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Giving & Donations -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>Giving & Donations</h2>
+        <p>Support the ministry and make an impact</p>
+      </div>
+      <div class="giving-card">
+        <div class="text-center" style="margin-bottom: 2rem;">
+          <div style="width: 64px; height: 64px; background: var(--primary-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary);">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"></path>
+              <path d="M12 18V6"></path>
+            </svg>
+          </div>
+          <h3>Give Online</h3>
+          <p style="color: var(--text-muted); margin-top: 0.25rem;">Your generous giving helps us Reach, Teach, and Touch lives</p>
+        </div>
+        <div class="giving-options">
+          <div class="giving-option">
+            <h4>Bank Transfer Details</h4>
+            <ul>
+              <li><strong>Bank:</strong> [Add Bank Name]</li>
+              <li><strong>Account:</strong> Winners Chapel International Adams</li>
+              <li><strong>Number:</strong> [Add Account Number]</li>
+              <li><strong>Branch:</strong> [Add Branch]</li>
+            </ul>
+          </div>
+          <div class="giving-option">
+            <h4>M-Pesa Paybill</h4>
+            <ul>
+              <li><strong>Paybill:</strong> [Add Paybill Number]</li>
+              <li><strong>Account:</strong> [Add Account Number]</li>
+            </ul>
+          </div>
+        </div>
+        <div style="margin-top: 1.5rem; padding: 1rem; background: var(--bg-muted); border-radius: 8px; text-align: center; color: var(--text-muted); font-size: 0.9rem;">
+          Thank you for your partnership in the gospel. May the Lord bless your generous giving.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Us -->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact Us</h2>
+        <p>We would love to hear from you</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Send us a Message</h3>
+          <form onsubmit="event.preventDefault(); alert('Thank you for reaching out. We will get back to you soon.'); this.reset();">
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Name</label>
+              <input type="text" placeholder="Your name" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Email</label>
+              <input type="email" placeholder="your.email@example.com" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem;">
+            </div>
+            <div style="margin-bottom: 1rem;">
+              <label style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500;">Message</label>
+              <textarea rows="5" placeholder="How can we help you?" required style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; font-family: inherit; resize: vertical;"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+          </form>
+        </div>
+        <div class="contact-card">
+          <h3>Visit Us</h3>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <div>
+              <h4>Location</h4>
+              <p>Adams, Nairobi, Kenya</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+            </svg>
+            <div>
+              <h4>Phone</h4>
+              <p>[Add phone number]</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <div>
+              <h4>Email</h4>
+              <p>[Add email address]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Live Stream -->
+  <section class="bg-muted">
+    <div class="container">
+      <div class="newsletter-content">
+        <h2>Stay Connected</h2>
+        <p>Subscribe to our newsletter for updates and inspiration</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing! We\'ll keep you updated.'); this.reset();">
+          <input type="email" placeholder="Enter your email address" required class="newsletter-input">
+          <button type="submit" class="newsletter-btn">Subscribe</button>
+        </form>
+        <div style="margin-top: 2rem;">
+          <p style="margin-bottom: 1rem; font-size: 0.9rem; opacity: 0.9;">Watch us live on YouTube</p>
+          <a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.615 3.184c-3.604-.246-10.831-.245-14.435 0C1.154 3.358 0 8.045 0 12s1.154 8.642 5.18 8.816c3.604.245 10.831.245 14.435 0C23.846 20.642 25 15.955 25 12s-1.154-8.642-5.18-8.816zM9 16V8l8.2 4.2L9 16z"/>
+            </svg>
+            Watch Live on YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 1rem;">Winners Chapel International Adams</h4>
+        <p>Worship • Word • Witness</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#service-times">Service Times</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/p/Wci-Adams-Winners-Chapel-International-Adams-100080393651416/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/winnersadams/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com/channel/UCYC2AgLeU1vvE-JhlStW-JA" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 Winners Chapel International Adams. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
