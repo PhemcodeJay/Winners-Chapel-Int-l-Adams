@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal - Winners Chapel International Adams | Website &amp; CMS Activation</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1f2937; margin: 0; background:#eef1f6; line-height:1.55; }
+  .page { max-width: 880px; margin: 24px auto; background:#fff; padding: 46px 54px; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  h1,h2,h3 { color:#1e3a5f; font-family:'Segoe UI', Arial, sans-serif; }
+  h1 { font-size:25px; line-height:1.25; margin-top:0; }
+  h2 { font-size:19px; border-bottom:1px solid #d7dde6; padding-bottom:6px; margin-top:34px; }
+  h3 { font-size:15px; margin-bottom:6px; }
+  .header { background:#1e3a5f; color:#fff; padding:24px 26px; border-radius:4px; margin-bottom:30px; border-bottom:4px solid #c9a227; }
+  .header h1 { color:#fff; margin:0; padding:0; }
+  .header p { margin:8px 0 0; color:#cfe0f2; font-family:'Segoe UI',Arial,sans-serif; font-size:14px; }
+  .meta { width:100%; border-collapse:collapse; font-family:'Segoe UI',Arial,sans-serif; font-size:13.5px; }
+  .meta td { border:1px solid #e2e7ee; padding:7px 10px; vertical-align:top; }
+  .meta b { color:#1e3a5f; }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:13.5px; font-family:'Segoe UI',Arial,sans-serif; }
+  th,td { border:1px solid #cfd5dd; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f0f4f9; color:#1e3a5f; }
+  .muted { color:#6b7280; font-size:12.5px; }
+  .benefit { background:#f7f3e6; border-left:4px solid #c9a227; padding:10px 14px; margin:12px 0; }
+  ul { margin:8px 0 8px 6px; padding-left:20px; }
+  li { margin:5px 0; }
+  .checks li { list-style:none; }
+  .checks li:before { content:"\2713\00a0 "; color:#15803d; font-weight:bold; }
+  .footer { margin-top:36px; border-top:1px solid #d7dde6; padding-top:14px; font-size:12.5px; color:#6b7280; font-family:'Segoe UI',Arial,sans-serif; }
+  @media print { .page { box-shadow:none; margin:0; max-width:100%; } body{background:#fff;} }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <h1>Proposal &mdash; Go-Live Activation</h1>
+    <p>Winners Chapel International Adams &nbsp;&bull;&nbsp; Public Website &amp; Church Management System</p>
+  </div>
+
+  <table class="meta">
+    <tr><td><b>Date:</b></td><td>September 7, 2026</td><td><b>Version:</b></td><td>1.0 (for approval)</td></tr>
+    <tr><td><b>To:</b></td><td>Technical Team / PMO</td><td><b>From:</b></td><td>[Your Name / Ministry Admin]</td></tr>
+    <tr><td><b>Subject:</b></td><td colspan="3">Activation of the Winners Chapel International Adams website &amp; Church Management System (CMS)</td></tr>
+  </table>
+
+  <h2>1. Executive Summary</h2>
+  <p>This proposal requests authorization and the necessary prerequisites to take <b>live</b> the Winners Chapel International Adams digital platform, which consists of <b>two deliverables built into a single application</b>:</p>
+  <ol>
+    <li><b>Public church website</b> &mdash; the congregation-facing landing site served at the root URL <code>/</code>.</li>
+    <li><b>Church Management System (CMS)</b> &mdash; a secure, role-based admin application served at <code>/admin</code> for managing members, events, donations, ministries, welfare, evangelism, prayer requests, announcements, and visitors.</li>
+  </ol>
+  <p>The application is <b>fully developed and deployment-ready</b>. Automated deployment configuration is in place, and only a small set of environment variables, a production PostgreSQL database, and a deployment trigger are required to go live. <b>No further feature development is required to activate.</b></p>
+
+  <h2>2. Project Overview</h2>
+  <table>
+    <tr><th style="width:34%">Item</th><th>Detail</th></tr>
+    <tr><td><b>Project name</b></td><td>Winners Chapel International Adams &mdash; Church Management System</td></tr>
+    <tr><td><b>Version</b></td><td>1.0.0</td></tr>
+    <tr><td><b>Source repository</b></td><td>github.com/PhemcodeJay/Winners-Chapel-Int-l-Adams (branch: <code>main</code>)</td></tr>
+    <tr><td><b>Deployment target</b></td><td>Render cloud platform (config in repo: <code>render.yaml</code>)</td></tr>
+    <tr><td><b>Deployment service</b></td><td>wcia-church-management (<span class="muted">https://wcia-church-management.onrender.com</span>)</td></tr>
+    <tr><td><b>Database</b></td><td>PostgreSQL &mdash; service wcia-db (free tier, Oregon region)</td></tr>
+  </table>
+
+  <h3>System Highlights</h3>
+  <ul>
+    <li><b>Modern admin experience</b> with a live dashboard &mdash; attendance trends, donation history, and analytics charts.</li>
+    <li><b>Comprehensive data modules</b> &mdash; Members, Events/Services, Donations (tithes, offerings, pledges), Ministries, Welfare Cases, Evangelism Records, Prayer Requests, Announcements, and Visitor Registrations.</li>
+    <li><b>Role-based access</b> &mdash; admin, pastor, secretary, finance, and related ministry roles.</li>
+    <li><b>Document generation</b> &mdash; signed-off records can be exported to PDF for records and reports.</li>
+    <li><b>Branded design</b> &mdash; spiritual blue/gold theme with the WCIA logo and favicon.</li>
+  </ul>
+
+  <h2>3. Objectives &amp; Key Benefits</h2>
+  <h3>Objectives</h3>
+  <ul>
+    <li>Give the church a credible, professional public presence.</li>
+    <li>Digitize membership and ministry record-keeping to replace manual/spreadsheet processes.</li>
+    <li>Centralize, secure, and back up church administration data in a managed database.</li>
+    <li>Enable role-based collaboration for admin staff, pastoral, and finance teams.</li>
+  </ul>
+  <h3>Benefits to the Church</h3>
+  <div class="benefit">A <b>single source of truth</b> for member records, attendance, donations, and welfare cases.</div>
+  <div class="benefit">Better <b>stewardship &amp; reporting</b> through instant analytics and PDF-ready reports.</div>
+  <div class="benefit">Time savings for secretariat and finance staff through structured data entry.</div>
+  <div class="benefit">Data <b>security</b> &mdash; encrypted sessions, hashed passwords (scrypt), and access controlled by role.</div>
+
+  <h2>4. Current Readiness (Already Completed)</h2>
+  <p>The following is verified and <b>in place</b>:</p>
+  <ul class="checks">
+    <li>React 18 + TypeScript frontend (Vite, Tailwind CSS, shadcn/ui components).</li>
+    <li>Express REST API with Zod schema validation (type-safe end to end).</li>
+    <li>Drizzle ORM schema + committed database migrations (<code>migrations/</code>).</li>
+    <li>Passport.js session authentication; PostgreSQL-backed sessions (<code>connect-pg-simple</code>).</li>
+    <li>Production build pipeline (<code>script/build.ts</code>) bundling server and client.</li>
+    <li>Render deployment config (<code>render.yaml</code>) with auto-deploy enabled and health check on <code>/api/user</code>.</li>
+    <li>Public static site configured for <code>/</code>; React admin app served at <code>/admin</code>.</li>
+  </ul>
+
+  <h2>5. Technical Architecture (Summary)</h2>
+  <pre style="background:#f5f7fa;border:1px solid #e2e7ee;padding:12px;font-size:12.5px;border-radius:4px;">Browser
+  &#9500;&#9472; GET /        &rarr; Public church website (static/index.html)
+  &#9492;&#9472; GET /admin/*  &rarr; React CMS app (client)
+         &#8627; Express API (REST + Zod validation)
+                &#8627; PostgreSQL (Drizzle ORM; session store)</pre>
+  <ul>
+    <li><b>Frontend:</b> React 18, TypeScript, Vite, Tailwind, shadcn/ui, Recharts, date-fns, Framer Motion.</li>
+    <li><b>Backend:</b> Node.js + Express; Passport local strategy; sessions persisted in PostgreSQL.</li>
+    <li><b>Data:</b> PostgreSQL via Drizzle ORM; shared schema in <code>shared/schema.ts</code> reused by client and server.</li>
+    <li><b>Email:</b> SMTP support configured for outreach (e.g., wcadamsarcade@gmail.com).</li>
+  </ul>
+
+  <h2>6. Activation Plan</h2>
+  <p>The activation is a <b>deployment-plus-configuration</b> task. The technical team will execute the following definitive steps.</p>
+
+  <h3>Phase A &mdash; Pre-deployment Checks (&#189; day)</h3>
+  <ol>
+    <li>Confirm the repository <code>main</code> branch is clean and includes the latest approved commits (currently 3 commits behind remote &mdash; sync/pull first).</li>
+    <li>Review environment-variable requirements (below).</li>
+    <li>Confirm the Render account has limits/billing to create the free web service + database.</li>
+  </ol>
+
+  <h3>Phase B &mdash; Deployment (&#189; day on Render)</h3>
+  <ol>
+    <li>In Render, create <b>New &rarr; Web Service</b> and connect the GitHub repository.</li>
+    <li>Render will auto-detect <code>render.yaml</code> and provision the web service <code>wcia-church-management</code> and PostgreSQL database <code>wcia-db</code>.</li>
+    <li>Set required environment variables: <code>SESSION_SECRET</code> (auto-generated), <code>DATABASE_URL</code> (auto-wired), <code>CHURCH_NAME</code>, and <code>SMTP_FROM</code>.</li>
+    <li>Trigger initial deploy; confirm the <code>/api/user</code> health check responds.</li>
+  </ol>
+
+  <h3>Phase C &mdash; Initialization &amp; Data (&#189;&ndash;1 day)</h3>
+  <ol>
+    <li>Apply database migrations so the production schema is created (<code>npm run db:push</code> or committed migrations).</li>
+    <li>Create the <b>initial administrator account</b>; disable/deactivate any default or placeholder credentials.</li>
+    <li>Optionally import a clean, sanitised dataset (membership list, schedule) formatted to the schema.</li>
+  </ol>
+
+  <h3>Phase D &mdash; Validation &amp; Sign-off (1 day)</h3>
+  <ol>
+    <li>Verify the public site at <code>/</code> renders correctly over HTTPS.</li>
+    <li>Verify <code>/admin</code> login works and role permissions behave as expected (admin vs. finance vs. secretary).</li>
+    <li>Test core flows: add a member, record a donation, create an event, log a welfare case, export a PDF report.</li>
+    <li>Confirm the SSL certificate is active (auto-provisioned by Render) and the domain is reachable.</li>
+  </ol>
+
+  <h3>Phase E &mdash; Handover &amp; Support</h3>
+  <ol>
+    <li>Provide login instructions and a short user guide to church leadership.</li>
+    <li>Establish a backup routine (Render DB backups and export) and a support contact for issues.</li>
+  </ol>
+
+  <p class="muted"><b>Estimated total effort:</b> 2&ndash;3 working days, mostly build/database provisioning time.</p>
+
+  <h2>7. Prerequisites &amp; Required Inputs from Stakeholders</h2>
+  <table>
+    <tr><th style="width:5%">#</th><th>Input needed</th><th>Owner</th></tr>
+    <tr><td>1</td><td>Final approval to create cloud accounts &amp; deploy (Render)</td><td>Church Leadership / IT</td></tr>
+    <tr><td>2</td><td>Confirmation of SMTP sender address + SMTP app password (outreach email)</td><td>Admin / IT</td></tr>
+    <tr><td>3</td><td>Authorized list of initial admin users &amp; roles</td><td>Pastor / Secretary</td></tr>
+    <tr><td>4</td><td>Sanitised starting dataset (member list, schedule, announcements) &mdash; optional</td><td>Secretary</td></tr>
+    <tr><td>5</td><td>Confirmation of the official public URL/domain to use</td><td>IT</td></tr>
+  </table>
+
+  <h2>8. Risks &amp; Mitigations</h2>
+  <table>
+    <tr><th style="width:30%">Risk</th><th style="width:14%">Likelihood</th><th>Mitigation</th></tr>
+    <tr><td>Free-tier cold starts / limited resources</td><td>Medium</td><td>Upgrade plan if traffic grows; monitor usage.</td></tr>
+    <tr><td>Data entry errors during initialization</td><td>Medium</td><td>Review &amp; sanitise data before import; test on staging first.</td></tr>
+    <tr><td>SMTP sending limits on free mail</td><td>Medium</td><td>Confirm app password; consider a dedicated sender for volume.</td></tr>
+    <tr><td>Session/secret exposure</td><td>Low</td><td>Keep SESSION_SECRET private; rotate periodically.</td></tr>
+    <tr><td>Unauthorized access</td><td>Low</td><td>Enforce role-based access; no default/published credentials.</td></tr>
+  </table>
+
+  <h2>9. Acceptance Criteria (Go-Live Definition of Done)</h2>
+  <p>The system is considered <b>activated</b> when all of the following pass:</p>
+  <ol>
+    <li><code>https://&lt;url&gt;/</code> serves the public church website over HTTPS.</li>
+    <li><code>https://&lt;url&gt;/admin</code> loads the admin login and allows sign-in for the initial administrator.</li>
+    <li>Database migrations applied successfully with no errors in logs.</li>
+    <li>Create, edit, and view operations succeed for at least one record in each module.</li>
+    <li>Role-based restrictions work (e.g., a finance user cannot access admin-only functions).</li>
+    <li>Health check <code>/api/user</code> returns a valid response.</li>
+    <li>Leadership confirms the public site content and brand are correct.</li>
+  </ol>
+
+  <h2>10. Recommendation &amp; Next Steps</h2>
+  <p>I recommend <b>approval to proceed</b>, with the following immediate next steps:</p>
+  <ol>
+    <li><b>Approve</b> this proposal and confirm the required inputs in Section 7.</li>
+    <li>The technical team <b>syncs the repository</b>, then <b>executes Phases A&ndash;B</b> (deployment).</li>
+    <li>The team <b>initializes the database and admin account</b> (Phase C).</li>
+    <li>A <b>validation pass and sign-off</b> is conducted with church leadership (Phase D).</li>
+    <li><b>Handover and staff training</b> session is scheduled (Phase E).</li>
+  </ol>
+  <p>Upon sign-off, the church will have a live public website and a secure, centralized administration system &mdash; operational under the &ldquo;Winners Chapel International Adams&rdquo; identity.</p>
+
+  <div class="footer">
+    Prepared for the Technical Team for review and approval. Questions welcome before deployment begins.<br>
+    Winners Chapel International Adams &bull; Go-Live Activation Proposal &bull; v1.0
+  </div>
+</div>
+</body>
+</html>
