@@ -1,1 +1,36 @@
+# Dependencies
 node_modules
+
+# Build output (regenerated on deploy)
+dist
+
+# Environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Local dev helpers (not needed in production)
+preview-static.cjs
+preview-site.bat
+start-site.bat
+
+# Duplicate/old homepage design
+static-Homepage
+
+# Client proposal docs (not application code)
+PROPOSAL_Activation.doc
+PROPOSAL_Activation.html
+PROPOSAL_Activation.pdf
+
+# Replit-specific (deploying to Render)
+.replit
+replit.md
+
+# Old deploy doc (folded into README)
+deploy.md
+
+# OS / editor
+.DS_Store
+*.log
+.vscode
+.idea
