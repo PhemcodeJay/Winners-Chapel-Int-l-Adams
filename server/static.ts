@@ -35,9 +35,11 @@ export function serveStatic(app: Express) {
 
   // Serve admin assets (JS, CSS, images) from the React build
   app.use("/admin/assets", express.static(path.resolve(distPublicPath, "assets")));
+  // Also serve other public files (favicons, logos) under /admin
+  app.use("/admin", express.static(distPublicPath));
 
   // All other /admin/* routes serve the React app's index.html (SPA fallback)
-  app.get("/admin*", (_req, res) => {
+  app.get(["/admin", "/admin/*"], (_req, res) => {
     res.sendFile(path.resolve(distPublicPath, "index.html"));
   });
 }

@@ -40,8 +40,8 @@ export async function setupVite(server: Server, app: Express) {
 
   app.use(vite.middlewares);
 
-  // Serve React admin app at /admin/*
-  app.get("/admin*", async (req, res, next) => {
+  // Serve React admin app at /admin and /admin/* (dev mode via Vite)
+  app.get(["/admin", "/admin/*"], async (req, res, next) => {
     const url = req.originalUrl;
 
     try {

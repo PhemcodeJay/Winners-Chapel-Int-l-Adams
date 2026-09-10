@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { db } from "./db";
 import { users } from "@shared/schema";
-import { desc } from "drizzle-orm";
+import { desc, eq } from "drizzle-orm";
 import { api } from "@shared/routes";
 import { z } from "zod";
 import passport from "passport";
@@ -33,15 +33,18 @@ export async function registerRoutes(
   app: Express
 ): Promise<Server> {
   // === AUTH SETUP ===
+  // SESSION_SECRET defaults to a dev-only value so `npm run dev` works
+  // out of the box. Set a strong SESSION_SECRET env var in production.
+  const sessionSecret = process.env.SESSION_SECRET || "dev-secret-local-change-me";
   if (!process.env.SESSION_SECRET) {
-    throw new Error("SESSION_SECRET must be set");
+    console.warn("SESSION_SECRET not set. Using default dev secret (set SESSION_SECRET in production).");
   }
 
   if (db) {
     app.use(
       session({
         store: storage.sessionStore!,
-        secret: process.env.SESSION_SECRET,
+        secret: sessionSecret,
         resave: false,
         saveUninitialized: false,
         cookie: { maxAge: 30 * 24 * 60 * 60 * 1000 }, // 30 days
@@ -78,28 +81,47 @@ export async function registerRoutes(
     }
   });
 
-  // Auth Middleware
+  const requireLoginConfigured = (req: Request, res: Response, next: NextFunction) => {
+    if (!db) {
+      return res.status(503).json({
+        message: "Database not configured. Set DATABASE_URL and restart to enable admin login.",
+      });
+    }
+    return passport.authenticate("local")(req, res, next);
+  };
+
   const requireAuth = (req: Request, res: Response, next: NextFunction) => {
-    if (req.isAuthenticated()) return next();
+    if (!db || typeof (req as any).isAuthenticated !== "function") {
+      return res.status(503).json({
+        message: "Database not configured. Set DATABASE_URL and restart to enable the admin system.",
+      });
+    }
+    if ((req as any).isAuthenticated()) return next();
     res.status(401).json({ message: "Unauthorized" });
   };
 
   // === ROUTES ===
 
   // Auth Routes
-  app.post(api.auth.login.path, passport.authenticate("local"), (req, res) => {
+  app.post(api.auth.login.path, requireLoginConfigured, (req, res) => {
     res.json(req.user);
   });
 
   app.post(api.auth.logout.path, (req, res, next) => {
-    req.logout((err) => {
+    if (typeof (req as any).logout !== "function") return res.sendStatus(200);
+    (req as any).logout((err: any) => {
       if (err) return next(err);
       res.sendStatus(200);
     });
   });
 
   app.get(api.auth.me.path, (req, res) => {
-    if (!req.isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
+    if (!db || typeof (req as any).isAuthenticated !== "function") {
+      return res.status(503).json({
+        message: "Database not configured. Set DATABASE_URL and restart to enable the admin system.",
+      });
+    }
+    if (!(req as any).isAuthenticated()) return res.status(401).json({ message: "Unauthorized" });
     res.json(req.user);
   });
 
@@ -535,11 +557,11 @@ export async function registerRoutes(
 
 async function seedData() {
   const existingUser = await storage.getUserByUsername("admin");
+  const desiredPassword = "admin123";
   if (!existingUser) {
     console.log("Seeding data...");
-    
-    // Create Admin
-    const hashedPassword = await hashPassword("admin1234");
+    // Create default Admin (username: admin / password: admin123)
+    const hashedPassword = await hashPassword(desiredPassword);
     await storage.createUser({
       username: "admin",
       password: hashedPassword,
@@ -617,5 +639,28 @@ async function seedData() {
     });
 
     console.log("Seeding complete.");
+  }
+
+  // Always ensure the default admin credentials are admin / admin123
+  // (existing deployments may have admin / admin1234 from the old seed).
+  try {
+    const adminUser = await storage.getUserByUsername("admin");
+    if (adminUser) {
+      let passwordOk = false;
+      try {
+        passwordOk = await comparePasswords(desiredPassword, adminUser.password);
+      } catch {
+        passwordOk = false;
+      }
+      if (!passwordOk && db) {
+        await db
+          .update(users)
+          .set({ password: await hashPassword(desiredPassword) })
+          .where(eq(users.username, "admin"));
+        console.log("Default admin password reset to admin123.");
+      }
+    }
+  } catch (err) {
+    console.warn("Could not verify default admin credentials:", err);
   }
 }
